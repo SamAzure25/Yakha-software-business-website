@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Yakha Software delivers custom software development, professional websites, web applications and graphic design for modern businesses."
+    />
+    <meta name="theme-color" content="#142B4A" />
+
+    <title>Yakha Software | Building Digital Solutions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles/style.css" />
+    <script src="scripts/main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- NAVIGATION -->
+    <header class="header">
+      <nav class="navbar container" aria-label="Main navigation">
+        <a href="#home" class="brand" aria-label="Yakha Software home">
+          <span class="brand-icon">Y</span>
+          <span>Yakha<span class="brand-light">Software</span></span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-menu" id="navMenu">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#about" class="nav-link">About Us</a>
+          <a href="#work" class="nav-link">Our Approach</a>
+          <a href="contact.html" class="nav-cta"> Let's Talk <span>↗</span> </a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero section" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="eyebrow">
+              <span class="status-dot"></span>
+              YOUR PARTNER IN DIGITAL INNOVATION
+            </div>
+
+            <h1>
+              We turn ideas into
+              <span class="text-highlight">digital solutions.</span>
+            </h1>
+
+            <p class="hero-description">
+              From custom software to powerful websites and creative design,
+              Yakha Software helps businesses build, grow and thrive in a
+              digital world.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">
+                Start a Project <span>↗</span>
+              </a>
+              <a href="#services" class="btn btn-secondary">
+                Explore Our Services
+              </a>
+            </div>
+
+            <div class="hero-note">
+              <span class="note-line"></span>
+              <p>Thoughtful technology. Meaningful results.</p>
+            </div>
+          </div>
+
+          <!-- ABSTRACT DIGITAL VISUAL -->
+          <div
+            class="hero-visual"
+            aria-label="Abstract digital technology illustration"
+            role="img"
+          >
+            <div class="visual-grid"></div>
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="visual-glow"></div>
+
+            <div class="code-card">
+              <div class="code-card-header">
+                <div class="window-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span>yakha.build()</span>
+              </div>
+
+              <div class="code-content">
+                <p><span class="code-purple">const</span> vision = {</p>
+                <p class="indent">
+                  <span class="code-blue">ideas</span>:
+                  <span class="code-green">'ambitious'</span>,
+                </p>
+                <p class="indent">
+                  <span class="code-blue">solutions</span>:
+                  <span class="code-green">'innovative'</span>,
+                </p>
+                <p class="indent">
+                  <span class="code-blue">future</span>:
+                  <span class="code-green">'yours'</span>
+                </p>
+                <p>};</p>
+                <br />
+                <p>
+                  <span class="code-purple">return</span>
+                  <span class="code-blue">build</span>(vision);
+                </p>
+              </div>
+
+              <div class="code-card-footer">
+                <span class="footer-check">✓</span>
+                Ideas made tangible
+              </div>
+            </div>
+
+            <div class="floating-tag tag-top">
+              <span class="tag-icon">✳</span>
+              Creative thinking
+            </div>
+
+            <div class="floating-tag tag-bottom">
+              <span class="tag-icon">&lt;/&gt;</span>
+              Built with purpose
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom container">
+          <span>WHAT WE DO</span>
+          <div class="hero-bottom-line"></div>
+          <span>SOFTWARE · WEB · DESIGN</span>
+        </div>
+      </section>
+
+      <!-- SERVICES SECTION -->
+      <section class="services section" id="services">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">OUR EXPERTISE</p>
+              <h2>Technology meets <span>possibility.</span></h2>
+            </div>
+
+            <p class="section-intro">
+              We combine technical expertise and creative thinking to develop
+              digital experiences that serve a purpose.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-top">
+                <div class="service-icon">&lt;/&gt;</div>
+                <span class="service-number">01</span>
+              </div>
+
+              <h3>Software Development</h3>
+
+              <p>
+                Custom-built software designed to solve business challenges,
+                improve workflows and support growth.
+              </p>
+
+              <a href="#contact" class="service-link">
+                Discuss your project <span>↗</span>
+              </a>
+            </article>
+
+            <article class="service-card featured-card">
+              <div class="service-top">
+                <div class="service-icon">▧</div>
+                <span class="service-number">02</span>
+              </div>
+
+              <h3>Websites & Web Applications</h3>
+
+              <p>
+                Responsive business websites and interactive web applications
+                that bring your brand and ideas online.
+              </p>
+
+              <a href="#contact" class="service-link">
+                Discuss your project <span>↗</span>
+              </a>
+            </article>
+
+            <article class="service-card">
+              <div class="service-top">
+                <div class="service-icon">✳</div>
+                <span class="service-number">03</span>
+              </div>
+
+              <h3>Graphic Design</h3>
+
+              <p>
+                Creative visual identities, logos and digital graphics that
+                communicate your brand effectively.
+              </p>
+
+              <a href="#contact" class="service-link">
+                Discuss your project <span>↗</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section class="about section" id="about">
+        <div class="container about-grid">
+          <div class="about-visual">
+            <div class="about-shape shape-one"></div>
+            <div class="about-shape shape-two"></div>
+
+            <div class="about-monogram">
+              <span>Y</span>
+              <p>BUILDING WHAT'S NEXT.</p>
+            </div>
+
+            <div class="about-caption">
+              <span class="caption-dot"></span>
+              Ideas deserve to be built.
+            </div>
+          </div>
+
+          <div class="about-content">
+            <p class="eyebrow">ABOUT YAKHA SOFTWARE</p>
+
+            <h2>
+              We believe great ideas deserve
+              <span>great execution.</span>
+            </h2>
+
+            <p>
+              Yakha Software is a technology and digital solutions company
+              focused on helping businesses turn their ideas into practical,
+              well-designed digital products.
+            </p>
+
+            <p>
+              Our approach brings software development, web technologies and
+              creative design together to create solutions built around real
+              needs.
+            </p>
+
+            <a href="#contact" class="btn btn-primary">
+              Let's Build Together <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- OUR APPROACH -->
+      <section class="approach section" id="work">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">HOW WE WORK</p>
+              <h2>From concept to <span>creation.</span></h2>
+            </div>
+
+            <p class="section-intro">
+              Every project starts with understanding what matters to you. We
+              follow a clear, collaborative process.
+            </p>
+          </div>
+
+          <div class="approach-grid">
+            <article class="approach-step">
+              <span class="step-number">01</span>
+              <h3>Discover</h3>
+              <p>
+                We learn about your goals, challenges and vision before defining
+                the right solution.
+              </p>
+            </article>
+
+            <article class="approach-step">
+              <span class="step-number">02</span>
+              <h3>Design</h3>
+              <p>
+                We plan the experience, structure and visual direction around
+                your needs.
+              </p>
+            </article>
+
+            <article class="approach-step">
+              <span class="step-number">03</span>
+              <h3>Develop</h3>
+              <p>
+                We bring the solution to life through thoughtful development and
+                iterative improvements.
+              </p>
+            </article>
+
+            <article class="approach-step">
+              <span class="step-number">04</span>
+              <h3>Deliver</h3>
+              <p>
+                We prepare your solution for launch and help establish a
+                foundation for future growth.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALL TO ACTION -->
+      <section class="contact section" id="contact">
+        <div class="container">
+          <div class="contact-panel">
+            <div class="contact-content">
+              <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+
+              <h2>
+                Let's build something
+                <span>worth building.</span>
+              </h2>
+
+              <p>
+                Have an idea, a business challenge or a project you'd like to
+                discuss? We'd love to hear about it.
+              </p>
+            </div>
+
+            <a
+              href="mailto:hello@yourdomain.co.za"
+              class="btn btn-light"
+              id="contactButton"
+            >
+              Start a Conversation <span>↗</span>
+            </a>
+
+            <div class="contact-decoration" aria-hidden="true">Y</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-main">
+          <a href="#home" class="brand footer-brand">
+            <span class="brand-icon">Y</span>
+            <span>Yakha<span class="brand-light">Software</span></span>
+          </a>
+
+          <p>Building digital solutions for a world that never stops moving.</p>
+
+          <a href="#home" class="back-to-top"> Back to top ↑ </a>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; <span id="currentYear"></span> Yakha Software. All rights
+            reserved.
+          </p>
+
+          <p>Built with purpose.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
