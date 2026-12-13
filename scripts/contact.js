@@ -12,10 +12,9 @@ document.addEventListener("DOMContentLoaded", () => {
         'button[type="submit"]'
     );
 
-    // Stop if the expected HTML elements are missing.
     if (!contactForm || !formStatus || !submitButton) {
         console.error(
-            "Contact form initialisation failed. Check contact.html."
+            "Contact form elements are missing. Check contact.html."
         );
         return;
     }
@@ -23,10 +22,8 @@ document.addEventListener("DOMContentLoaded", () => {
     contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        // Prevent multiple submissions while a request is in progress.
         if (submitButton.disabled) return;
 
-        // Check required HTML fields.
         if (!contactForm.checkValidity()) {
             contactForm.reportValidity();
             return;
@@ -42,33 +39,24 @@ document.addEventListener("DOMContentLoaded", () => {
             formData.get("email") || ""
         ).trim();
 
-        const company = String(
-            formData.get("company") || ""
-        ).trim();
-
         const service = String(
             formData.get("service") || ""
         ).trim();
 
-        const budget = String(
-            formData.get("budget") || ""
-        ).trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        const message = String(
-            formData.get("message") || ""
-        ).trim();
-
-        // Validate the required enquiry details.
-        if (!fullName || !email || !service || !message) {
+        if (
+            !fullName ||
+            !email ||
+            !service ||
+            !String(formData.get("message") || "").trim()
+        ) {
             showStatus(
-                "Please complete all required fields before submitting.",
+                "Please complete all required fields.",
                 "error"
             );
             return;
         }
-
-        // Basic email format and length validation.
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (
             email.length > 254 ||
@@ -82,7 +70,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // Ensure the Web3Forms access key was added in contact.html.
         const accessKey = String(
             formData.get("access_key") || ""
         ).trim();
@@ -92,45 +79,32 @@ document.addEventListener("DOMContentLoaded", () => {
             accessKey === "YOUR_WEB3FORMS_ACCESS_KEY"
         ) {
             showStatus(
-                "The contact form is not configured yet. Please try again later.",
+                "The contact form is not configured correctly. Please try again later.",
                 "error"
             );
 
             console.error(
-                "Missing Web3Forms access key in contact.html."
+                "Web3Forms access key is missing or is still a placeholder."
             );
             return;
         }
 
-        // Use a clear subject for the email received by Yakha Software.
+        // Prepare the email details.
         formData.set(
             "subject",
             `Project Enquiry — ${service}`
         );
 
-        // Include the sender's name in the email metadata.
         formData.set(
             "from_name",
             `Yakha Software Website — ${fullName}`
         );
 
-        // Keep the client's email as the reply-to address.
-        // Web3Forms uses the submitted "email" field for this.
-        formData.set("email", email);
-
-        // Include all project details in the submitted form.
-        formData.set("fullName", fullName);
-        formData.set("company", company || "Not provided");
-        formData.set("service", service);
-        formData.set("budget", budget || "Not specified");
-        formData.set("message", message);
-
-        // Start submission.
         submitButton.disabled = true;
-        submitButton.textContent = "Sending Enquiry...";
+        submitButton.innerHTML = "Sending Enquiry...";
 
         showStatus(
-            "Sending your project enquiry. Please wait...",
+            "Sending your enquiry. Please wait...",
             "info"
         );
 
@@ -149,24 +123,42 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             );
 
-            const result = await response.json();
+            // Read the response safely for better error reporting.
+            const responseText = await response.text();
 
-            // Only show success when Web3Forms confirms submission.
-            if (!response.ok || result.success !== true) {
+            let result;
+
+            try {
+                result = JSON.parse(responseText);
+            } catch {
                 throw new Error(
-                    result.message ||
-                    "Your enquiry could not be submitted."
+                    `The email service returned an unexpected response (HTTP ${response.status}). Please try again later.`
+                );
+            }
+
+            // Support the documented response and error formats.
+            const apiMessage =
+                result.message ||
+                result.body?.message ||
+                result.error;
+
+            if (!response.ok || result.success !== true) {
+                console.error("Web3Forms response:", result);
+
+                throw new Error(
+                    apiMessage ||
+                    `Submission failed (HTTP ${response.status}).`
                 );
             }
 
             showStatus(
                 "Thank you for contacting Yakha Software! " +
-                "Your project enquiry has been submitted successfully. " +
+                "Your enquiry has been submitted successfully. " +
                 "We'll be in touch.",
                 "success"
             );
 
-            // Clear the form only after successful submission.
+            // Reset only after confirmed submission.
             contactForm.reset();
 
         } catch (error) {
@@ -176,9 +168,8 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             showStatus(
-                "We couldn't send your enquiry. Please check your " +
-                "internet connection and try again, or contact us " +
-                "directly by email.",
+                error.message ||
+                "We couldn't send your enquiry. Please check your internet connection and try again.",
                 "error"
             );
 
@@ -192,6 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function showStatus(message, type) {
         formStatus.textContent = message;
-        formStatus.className = `form-status is-visible is-${type}`;
+        formStatus.className =
+            `form-status is-visible is-${type}`;
     }
 });
